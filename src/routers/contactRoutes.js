@@ -12,20 +12,19 @@ import {
   createContactSchema,
   updateContactSchema
 } from "../validation/contactValidation.js";
+import { authenticate } from "../middlewares/authenticate.js";
 
-const router = express.Router();
+const router = express.Router(); 
 
+router.use(authenticate);
 
 router.get("/", getAllContacts);
 
 router.get("/:contactId", isValidId, getContactById);
 
-
 router.post("/", validateBody(createContactSchema), createContact);
 
-
 router.patch("/:contactId", isValidId, validateBody(updateContactSchema), updateContact);
-
 
 router.delete("/:contactId", isValidId, deleteContact);
 
